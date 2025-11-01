@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Graph Playground</title>
+    <link href="https://unpkg.com/vis-network/styles/vis-network.min.css" rel="stylesheet" type="text/css" />
+    <link rel="stylesheet" href="style.css">
+
+    <script type="text/javascript" src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+
+</head>
+<body class="intro-active">
+
+    <div id="intro-overlay">
+        <button id="topicsMenuBtn" class="topics-menu-btn" aria-label="Open Topics Menu" title="Topics Menu">
+            <span class="hamburger-icon">
+                <span></span>
+                <span></span>
+                <span></span>
+            </span>
+            <span class="menu-btn-text">Navigation Menu</span>
+        </button>
+
+        <nav id="topicsMenu" class="topics-menu" aria-label="Slide Topics">
+            <div class="topics-menu-header">
+                <h3>Topics</h3>
+                <button id="closeMenuBtn" class="close-menu-btn" aria-label="Close Menu">×</button>
+            </div>
+            <div class="topics-list">
+                <button class="topic-item active" data-slide="0">Welcome</button>
+                <button class="topic-item" data-slide="1">What is a Graph?</button>
+                <button class="topic-item" data-slide="2">Birth of Graph Theory</button>
+                <button class="topic-item" data-slide="3">Why Learn Graphs?</button>
+                <button class="topic-item" data-slide="4">Degree</button>
+                <button class="topic-item" data-slide="5">Paths & Cycles</button>
+                <button class="topic-item" data-slide="6">Vertices</button>
+                <button class="topic-item" data-slide="7">Edges</button>
+                <button class="topic-item" data-slide="8">Graph Types</button>
+                <button class="topic-item" data-slide="9">Adjacency List</button>
+                <button class="topic-item" data-slide="10">Adjacency Matrix</button>
+                <button class="topic-item" data-slide="11">Algorithms</button>
+                <button class="topic-item" data-slide="12">Let's Start!</button>
+            </div>
+        </nav>
+        <div class="intro-text-panel">
+            <div class="intro-slide slide-active">
+                <div class="slide-content">
+                    <h1>Welcome to Graph Playground</h1>
+                    <p>An interactive journey to learn the fundamentals and have engaging hands-on experience.</p>
+                </div>
+            </div>
+            <div class="intro-slide">
+                <div class="slide-content content-box">
+                    <div class="slide-content-grid">
+                        <div class="slide-text">
+                            <h2><u>What is a Graph?</u></h2>
+                            <p>A graph <strong>G</strong> is a set <strong>V</strong> of vertices and a collection <strong>E</strong> of pairs of vertices called edges.</p>
+                            <p>Formally, we write: <span class="term-key">G = (V, E)</span></p>
+                            <p>A graph represents connections or relationships between pairs of objects from set V. Graphs are visualized by drawing vertices as circles or rectangles and edges as segments or curves connecting them.</p>
+                            <ul>
+                                <li><strong>Vertices (nodes):</strong> The fundamental units in a graph</li>
+                                <li><strong>Edges:</strong> Connections between vertices representing relationships</li>
+                                <li><strong>Undirected:</strong> (u, v) ≡ (v, u) - relationships are symmetric</li>
+                                <li><strong>Directed (digraph):</strong> ⟨u, v⟩ ≠ ⟨v, u⟩ - direction matters</li>
+                                <li><strong>Simple graph:</strong> No parallel edges or self-loops</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="intro-slide">
+                <div class="slide-content content-box">
+                    <div class="slide-content-grid">
+                        <div class="slide-text">
+                            <h2><u>The Birth of Graph Theory</u></h2>
+                            <p>Graph theory began in 1736 with the <em>Seven Bridges of Königsberg</em> puzzle:</p>
+                            <p><em>“Is there a walk that crosses every bridge exactly once?”</em></p>
+                            <p><strong>Leonhard Euler</strong> represented land masses as vertices and bridges as edges, creating the first graph model. He proved such a walk is impossible, introducing the concept of an <strong>Eulerian trail</strong>.</p>
+                            <ul>
+                                <li><strong>Eulerian trail:</strong> A trail that uses every edge exactly once.</li>
+                                <li><strong>Eulerian circuit:</strong> An Eulerian trail that starts and ends at the same vertex.</li>
+                                <li><strong>Criterion (undirected):</strong> A connected graph has an Eulerian circuit iff all vertices have even degree; an Eulerian trail iff exactly 0 or 2 vertices have odd degree.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="intro-slide">
+                <div class="slide-content content-box">
+                    <div class="slide-content-grid">
+                        <div class="slide-text">
+                            <h2><u>Real Life Uses of Graphs</u></h2>
+                            <ul>
+                                <li><strong>Coauthorship Networks:</strong> Vertices represent researchers, edges connect researchers who have coauthored papers. Edges are undirected since coauthorship is symmetric.</li>
+                                <li><strong>Object-Oriented Programming:</strong> Vertices represent classes, directed edges indicate inheritance relationships (class v extends class u).</li>
+                                <li><strong>City Maps:</strong> Vertices are intersections or dead ends, edges are street segments. Contains both directed edges (one-way streets) and undirected edges (two-way streets).</li>
+                                <li><strong>Electrical/Plumbing Networks:</strong> Vertices are connectors, fixtures, or outlets; edges are uninterrupted wire/pipe stretches.</li>
+                                <li><strong>Flight Networks:</strong> Vertices are airports, directed edges are flights. Direction indicates travel from origin to destination.</li>
+                                <li><strong>Internet:</strong> Vertices are computers, undirected edges are communication connections between computer pairs.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="intro-slide">
+                <div class="slide-content content-box">
+                    <div class="slide-content-grid">
+                        <div class="slide-text">
+                            <h2><u>Terminology: Degree</u></h2>
+                            <p>The <strong>degree</strong> of a vertex v, denoted <strong>deg(v)</strong>, is the number of incident edges of v.</p>
+                            <p><strong>Theorem:</strong> If G is a graph with m edges, then <strong>∑(v ∈ G) deg(v) = 2m</strong></p>
+                            <p>This is because each edge is counted twice - once by each endpoint.</p>
+                            <p><strong>For directed graphs:</strong></p>
+                            <ul>
+                                <li><strong>In-degree (indeg(v)):</strong> Number of incoming edges to vertex v</li>
+                                <li><strong>Out-degree (outdeg(v)):</strong> Number of outgoing edges from vertex v</li>
+                            </ul>
+                            <p><strong>Theorem:</strong> If G is a directed graph with m edges, then:</p>
+                            <p><strong>∑ indeg(v) = ∑ outdeg(v) = m</strong></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="intro-slide">
+                <div class="slide-content content-box">
+                    <div class="slide-content-grid">
+                        <div class="slide-text">
+                            <h2><u>Terminology: Paths & Cycles</u></h2>
+                            <p>Foundational concepts for traversal and reasoning:</p>
+                            <p><strong>Path:</strong> A sequence of vertices where consecutive vertices are adjacent. A <em>simple path</em> has no repeated vertices.</p>
+                            <p><strong>Cycle:</strong> A path that starts and ends at the same vertex. A <em>simple cycle</em> has no repeated vertices except start/end.</p>
+                            <ul>
+                                <li><strong>Connectivity:</strong> A graph is connected (undirected) if there is a path between every pair of vertices.</li>
+                                <li><strong>Eulerian vs. Hamiltonian:</strong> Eulerian uses all edges; Hamiltonian visits all vertices exactly once.</li>
+                                <li><strong>Acyclic:</strong> DAGs (directed acyclic graphs) have no directed cycles; critical for dependencies.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="intro-slide">
+                <div class="slide-content content-box">
+                    <div class="slide-content-grid">
+                        <div class="slide-text">
+                            <h2><u>Components: Vertices (Nodes)</u></h2>
+                            <p>Vertices (also called nodes) are the fundamental units in a graph.</p>
+                            <p><strong>Adjacent Vertices:</strong> Two vertices are adjacent if they are endpoints of the same edge.</p>
+                            <p><strong>End Vertices/Endpoints:</strong> The two vertices joined by an edge are called end vertices or endpoints of that edge.</p>
+                            <p><strong>For directed edges:</strong></p>
+                            <ul>
+                                <li><strong>Origin:</strong> The first endpoint</li>
+                                <li><strong>Destination:</strong> The second endpoint</li>
+                            </ul>
+                            <p>Examples: Person, city, server, task, word/token, function/module, researcher, class, airport, computer.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="intro-slide">
+                <div class="slide-content content-box">
+                    <div class="slide-content-grid">
+                        <div class="slide-text">
+                            <h2><u>Components: Edges</u></h2>
+                            <p>Edges represent connections between vertices. They can be:</p>
+                            <p><strong>Directed:</strong> Edge (u,v) is ordered, with u preceding v. Represented as an arrow from u to v.</p>
+                            <p><strong>Undirected:</strong> Edge (u,v) is not ordered; (u,v) is the same as (v,u).</p>
+                            <p><strong>Incident:</strong> An edge is incident on a vertex if that vertex is one of the edge's endpoints.</p>
+                            <ul>
+                                <li><strong>Outgoing edges:</strong> Directed edges whose origin is vertex v</li>
+                                <li><strong>Incoming edges:</strong> Directed edges whose destination is vertex v</li>
+                            </ul>
+                            <p><strong>Special edge types:</strong></p>
+                            <ul>
+                                <li><strong>Parallel/Multiple edges:</strong> Two or more edges with the same endpoints</li>
+                                <li><strong>Self-loop:</strong> Edge connecting a vertex to itself</li>
+                                <li><strong>Simple graph:</strong> Graph with no parallel edges or self-loops</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="intro-slide">
+                <div class="slide-content content-box">
+                    <div class="slide-content-grid">
+                        <div class="slide-text">
+                            <h2><u>Types of Graphs</u></h2>
+                            <ul>
+                                <li><strong>Undirected Graph:</strong> All edges are undirected.</li>
+                                <li><strong>Directed Graph (Digraph):</strong> All edges are directed.</li>
+                                <li><strong>Mixed Graph:</strong> Contains both directed and undirected edges.</li>
+                                <li><strong>Simple Graph:</strong> No parallel edges or self-loops.</li>
+                            </ul>
+                            <p><strong>For simple graphs with n vertices and m edges:</strong></p>
+                            <ul>
+                                <li><strong>Undirected:</strong> m ≤ n(n-1)/2</li>
+                                <li><strong>Directed:</strong> m ≤ n(n-1)</li>
+                            </ul>
+                            <p>Other classifications: Cyclic vs. Acyclic (DAGs), Connected vs. Disconnected, Bipartite, Complete (K<sub>n</sub>), Sparse vs. Dense.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="intro-slide">
+                <div class="slide-content content-box">
+                    <div class="slide-content-grid">
+                        <div class="slide-text">
+                            <h2><u>Graph Representation: Adjacency List</u></h2>
+                            <p><strong>Space Complexity: O(n + m)</strong> where n = vertices, m = edges</p>
+                            <p><strong>Components:</strong></p>
+                            <ul>
+                                <li>Collection V of n vertices</li>
+                                <li>Collection E of m edges</li>
+                                <li>For each vertex v, store an adjacency list containing all edges incident on v</li>
+                            </ul>
+                            <p><strong>For directed graphs:</strong> The adjacency list is divided into incoming edges list and outgoing edges list.</p>
+                            <p><strong>Performance:</strong></p>
+                            <ul>
+                                <li>Return incident edges/adjacent vertices for vertex v: <strong>O(deg(v))</strong></li>
+                                <li>Check if vertices u and v are adjacent: <strong>O(min{deg(u), deg(v)})</strong></li>
+                            </ul>
+                            <p><strong>Best for:</strong> Graphs with close to linear number of edges (sparse graphs)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="intro-slide">
+                <div class="slide-content content-box">
+                    <div class="slide-content-grid">
+                        <div class="slide-text">
+                            <h2><u>Graph Representation: Adjacency Matrix</u></h2>
+                            <p><strong>Space Complexity: O(n²)</strong></p>
+                            <p><strong>Structure:</strong> An n × n matrix A where:</p>
+                            <ul>
+                                <li>A[i,j] = 1 (or edge reference) if edge (i,j) exists</li>
+                                <li>A[i,j] = 0 (or null) otherwise</li>
+                            </ul>
+                            <p><strong>For undirected graphs:</strong> The adjacency matrix is symmetric.</p>
+                            <p><strong>Performance:</strong></p>
+                            <ul>
+                                <li>Check if vertices are adjacent: <strong>O(1)</strong></li>
+                                <li>List incident edges/adjacent vertices for vertex v: <strong>O(n)</strong></li>
+                            </ul>
+                            <p><strong>Best for:</strong> Dense graphs with close to quadratic number of edges</p>
+                            <p><strong>Trade-off:</strong> Fast adjacency checking but higher space usage and slower edge enumeration compared to adjacency lists.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="intro-slide">
+                <div class="slide-content content-box">
+                    <div class="slide-content-grid">
+                        <div class="slide-text">
+                            <h2><u>Why Store Graphs? To Run Algorithms!</u></h2>
+                            <p>Data structures enable algorithms that answer real questions efficiently:</p>
+                            <ul>
+                                <li><strong>Traversal (BFS/DFS):</strong> Reachability, connected components. Time O(|V| + |E|).</li>
+                                <li><strong>Shortest paths:</strong> Dijkstra (non-negative weights), Bellman–Ford (negative edges), BFS on unweighted graphs.</li>
+                                <li><strong>Minimum Spanning Tree:</strong> Kruskal/Prim to connect all vertices with minimal total weight.</li>
+                                <li><strong>Topological sort:</strong> Valid order respecting dependencies in DAGs.</li>
+                                <li><strong>Matching/Flows:</strong> Bipartite matching, max-flow/min-cut.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="intro-slide">
+                <div class="slide-content">
+                    <h2>Let's Get Started</h2>
+                    <p>You now know the fundamentals!</p>
+                    <p>The interactive playground will load next. You can add/remove vertices and edges, switch between modes, and see the data structures change in real-time.</p>
+                </div>
+            </div>
+
+
+            <div id="intro-nav">
+                <button class="intro-btn" id="introPrev" style="display: none;">Previous</button>
+                <button class="intro-btn" id="introSkip">Skip to Visualizer</button>
+                <button class="intro-btn" id="introNext">Next</button>
+            </div>
+
+
+        </div>
+
+        <div class="intro-visual-panel">
+            <div id="intro-graph-canvas"></div>
+            <div id="intro-adj-list-display" style="display: none;">
+                <h2>Adjacency List Representation</h2>
+                <div class="intro-visual-graph-demo">
+                    <svg width="300" height="200" viewBox="0 0 300 200">
+                        <defs>
+                            <marker id="arrowhead-list" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                                <polygon points="0 0, 10 3, 0 6" fill="#22c55e" />
+                            </marker>
+                        </defs>
+                        <circle cx="80" cy="50" r="25" fill="#22c55e" stroke="#16a34a" stroke-width="3"/>
+                        <text x="80" y="55" text-anchor="middle" fill="white" font-size="20" font-weight="bold">D</text>
+
+                        <circle cx="180" cy="50" r="25" fill="#22c55e" stroke="#16a34a" stroke-width="3"/>
+                        <text x="180" y="55" text-anchor="middle" fill="white" font-size="20" font-weight="bold">B</text>
+
+                        <circle cx="250" cy="100" r="25" fill="#22c55e" stroke="#16a34a" stroke-width="3"/>
+                        <text x="250" y="105" text-anchor="middle" fill="white" font-size="20" font-weight="bold">C</text>
+
+                        <circle cx="130" cy="150" r="25" fill="#22c55e" stroke="#16a34a" stroke-width="3"/>
+                        <text x="130" y="155" text-anchor="middle" fill="white" font-size="20" font-weight="bold">A</text>
+
+                        <line x1="103" y1="58" x2="157" y2="50" stroke="#22c55e" stroke-width="2" marker-end="url(#arrowhead-list)"/>
+                        <line x1="202" y1="62" x2="232" y2="88" stroke="#22c55e" stroke-width="2" marker-end="url(#arrowhead-list)"/>
+                        <line x1="145" y1="132" x2="165" y2="68" stroke="#22c55e" stroke-width="2" marker-end="url(#arrowhead-list)"/>
+                        <line x1="145" y1="162" x2="95" y2="68" stroke="#22c55e" stroke-width="2" marker-end="url(#arrowhead-list)"/>
+                    </svg>
+                </div>
+                <div class="intro-adj-list-content">
+                    <pre>A → [B, D]
+B → [C]
+C → []
+D → [B]</pre>
+                </div>
+            </div>
+            <div id="intro-adj-matrix-display" style="display: none;">
+                <h2>Adjacency Matrix Representation</h2>
+                <div class="intro-visual-graph-demo">
+                    <svg width="300" height="200" viewBox="0 0 300 200">
+                        <defs>
+                            <marker id="arrowhead-matrix" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                                <polygon points="0 0, 10 3, 0 6" fill="#22c55e" />
+                            </marker>
+                        </defs>
+
+                        <circle cx="80" cy="50" r="25" fill="#22c55e" stroke="#16a34a" stroke-width="3"/>
+                        <text x="80" y="55" text-anchor="middle" fill="white" font-size="20" font-weight="bold">D</text>
+
+                        <circle cx="180" cy="50" r="25" fill="#22c55e" stroke="#16a34a" stroke-width="3"/>
+                        <text x="180" y="55" text-anchor="middle" fill="white" font-size="20" font-weight="bold">B</text>
+
+                        <circle cx="250" cy="100" r="25" fill="#22c55e" stroke="#16a34a" stroke-width="3"/>
+                        <text x="250" y="105" text-anchor="middle" fill="white" font-size="20" font-weight="bold">C</text>
+
+                        <circle cx="130" cy="150" r="25" fill="#22c55e" stroke="#16a34a" stroke-width="3"/>
+                        <text x="130" y="155" text-anchor="middle" fill="white" font-size="20" font-weight="bold">A</text>
+
+
+                        <line x1="103" y1="58" x2="157" y2="50" stroke="#22c55e" stroke-width="2" marker-end="url(#arrowhead-matrix)"/>
+                        <line x1="202" y1="62" x2="232" y2="88" stroke="#22c55e" stroke-width="2" marker-end="url(#arrowhead-matrix)"/>
+                        <line x1="145" y1="132" x2="165" y2="68" stroke="#22c55e" stroke-width="2" marker-end="url(#arrowhead-matrix)"/>
+                        <line x1="145" y1="162" x2="95" y2="68" stroke="#22c55e" stroke-width="2" marker-end="url(#arrowhead-matrix)"/>
+                    </svg>
+                </div>
+                <div class="intro-adj-matrix-content">
+                    <table>
+                        <tr>
+                            <th></th><th>A</th><th>B</th><th>C</th><th>D</th>
+                        </tr>
+                        <tr>
+                            <th>A</th>
+                            <td>0</td><td class="matrix-highlight">1</td><td>0</td><td class="matrix-highlight">1</td>
+                        </tr>
+                        <tr>
+                            <th>B</th>
+                            <td>0</td><td>0</td><td class="matrix-highlight">1</td><td>0</td>
+                        </tr>
+                        <tr>
+                            <th>C</th>
+                            <td>0</td><td>0</td><td>0</td><td>0</td>
+                        </tr>
+                        <tr>
+                            <th>D</th>
+                            <td>0</td><td class="matrix-highlight">1</td><td>0</td><td>0</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="top-right-controls">
+        <button id="home-btn" class="home-btn">🏠</button>
+        <button id="theme-toggle" class="theme-toggle">🌙</button>
+    </div>
+
+    <div class="main-layout">
+        <div class="controls-panel">
+            <h1>Graph Playground 📊</h1>
+
+            <p>Select a graph mode, then an action.</p>
+
+            <div class="mode-toggle">
+                <button class="mode-btn active" id="modeDirected">Directed</button>
+                <button class="mode-btn" id="modeUndirected">Undirected</button>
+            </div>
+
+            <div class="action-buttons">
+                <button class="action-btn" id="actionAddVertex">Add Vertex</button>
+                <button class="action-btn" id="actionAddEdge">Add Edge</button>
+                <button class="action-btn" id="actionRemoveVertex">Remove Vertex</button>
+                <button class="action-btn" id="actionRemoveEdge">Remove Edge</button>
+            </div>
+
+            <div class="controls">
+                <input type="text" id="commandInput" placeholder="Try: ADD VERTEX E, ADD EDGE A B">
+                <button id="submitBtn">Execute</button>
+                <button id="resetBtn">Reset</button>
+            </div>
+            <div class="feedback" id="feedbackMessage"></div>
+
+            <div class="data-views" role="tablist" aria-label="Graph Views">
+                <div class="tabs">
+                    <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="tab-list" id="tabListBtn">Adjacency List</button>
+                    <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-matrix" id="tabMatrixBtn">Adjacency Matrix</button>
+                </div>
+                <div class="tab-panels">
+                    <div class="view-container tab-panel active" id="tab-list" role="tabpanel" aria-labelledby="tabListBtn">
+                        <h2>Adjacency List</h2>
+                        <pre id="adjList" class="view-box"></pre>
+                    </div>
+                    <div class="view-container tab-panel" id="tab-matrix" role="tabpanel" aria-labelledby="tabMatrixBtn" hidden>
+                        <h2>Adjacency Matrix</h2>
+                        <div id="adjMatrix" class="view-box"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="visual-view">
+            <div id="graphVisualization"></div>
+            <button id="visualAddEdgeBtn" class="visual-edit-btn" title="Visually Add Edge">✏️</button>
+            <div id="eduPrompt" class="edu-prompt" aria-live="polite">Tip: Use the buttons on the left or type commands like ADD VERTEX A, ADD EDGE A B.</div>
+        </div>
+    </div>
+
+    <div id="tooltip" class="tooltip"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
